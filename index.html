@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- موقع محاكاة: نمنع محركات البحث من فهرسته -->
+<meta name="robots" content="noindex, nofollow">
+<title>CAPJI Vault Demo — موقع محاكاة تجريبي</title>
+<style>
+/* =========================================================
+   CAPJI Vault Demo — موقع محاكاة تجريبي فقط
+   لا يوجد أي اتصال بخوادم أو بوابات دفع. كل شيء يعمل في المتصفح.
+   ========================================================= */
+
+/* ---------- المتغيرات (الألوان والمقاسات) ---------- */
+:root{
+  --bg:#0b0e17;
+  --bg-2:#111624;
+  --card:#161c2d;
+  --card-2:#1c2438;
+  --line:#26304a;
+  --text:#e9edf7;
+  --muted:#8c97b2;
+  --gold:#f5c04a;
+  --gold-2:#ffdf8a;
+  --orange:#ff8a1f;
+  --blue:#3aa0ff;
+  --green:#2fd38a;
+  --red:#ff5d6c;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(58,160,255,.14), transparent 60%),
+    radial-gradient(800px 500px at 10% 0%, rgba(255,138,31,.12), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  min-height:100vh;
+}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+
+/* علامة مائية ثابتة تؤكد أن الصفحة تجريبية */
+.watermark{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:min(22vw,220px);font-weight:900;letter-spacing:.1em;
+  color:rgba(255,255,255,.025);transform:rotate(-18deg);user-select:none;
+}
+
+/* ---------- شريط التنبيه العلوي ---------- */
+.demo-ribbon{
+  position:sticky;top:0;z-index:60;
+  background:repeating-linear-gradient(45deg,#ff8a1f 0 14px,#f5c04a 14px 28px);
+  color:#1a1205;font-weight:800;font-size:13px;text-align:center;padding:6px 10px;
+}
+
+/* ---------- الشريط العلوي (Navbar) ---------- */
+.nav{
+  position:sticky;top:31px;z-index:50;
+  background:rgba(11,14,23,.85);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:1150px;margin:auto;padding:12px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}
+.brand-logo{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--gold),var(--orange));
+  color:#1a1205;font-size:18px;box-shadow:0 0 18px rgba(245,192,74,.35);
+}
+.brand small{
+  font-size:11px;font-weight:800;color:#1a1205;background:var(--blue);
+  padding:2px 7px;border-radius:6px;margin-inline-start:4px;
+}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.currency{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+.currency button{
+  background:none;border:0;color:var(--muted);font-weight:700;font-size:13px;
+  padding:6px 11px;border-radius:9px;transition:.2s;
+}
+.currency button.active{background:linear-gradient(135deg,var(--gold),var(--orange));color:#1a1205}
+.history-btn{
+  background:var(--card);border:1px solid var(--line);color:var(--text);
+  padding:8px 12px;border-radius:12px;font-weight:700;font-size:13px;
+}
+.history-btn span{
+  background:var(--blue);color:#fff;border-radius:20px;padding:0 7px;margin-inline-start:4px;font-size:12px;
+}
+
+/* ---------- الحاوية العامة ---------- */
+.container{max-width:1150px;margin:auto;padding:22px 18px 60px;position:relative;z-index:1}
+
+/* ---------- البانر الرئيسي ---------- */
+.hero{
+  position:relative;overflow:hidden;border-radius:22px;padding:34px 28px;
+  background:
+    linear-gradient(120deg,rgba(255,138,31,.25),transparent 45%),
+    linear-gradient(300deg,rgba(58,160,255,.28),transparent 50%),
+    linear-gradient(180deg,#1a2136,#121827);
+  border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.hero::after{ /* شكل زخرفي */
+  content:"";position:absolute;width:340px;height:340px;left:-80px;top:-120px;
+  border-radius:50%;border:40px solid rgba(245,192,74,.08);
+}
+.hero h1{font-size:clamp(24px,4vw,38px);font-weight:900;line-height:1.3}
+.hero h1 b{background:linear-gradient(90deg,var(--gold-2),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);margin-top:8px;max-width:620px}
+.hero-alert{
+  margin-top:18px;display:inline-flex;align-items:center;gap:10px;
+  background:rgba(255,93,108,.12);border:1px solid rgba(255,93,108,.45);
+  color:#ffd2d6;padding:10px 14px;border-radius:12px;font-weight:700;font-size:14px;
+}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero-tags span{
+  font-size:12px;color:var(--text);background:rgba(255,255,255,.06);
+  border:1px solid var(--line);padding:5px 10px;border-radius:30px;
+}
+
+/* ---------- مؤشر الخطوات ---------- */
+.stepper{display:flex;gap:10px;margin:26px 0 18px}
+.stepper .st{
+  flex:1;display:flex;align-items:center;gap:10px;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;color:var(--muted);
+  transition:.25s;
+}
+.stepper .st i{
+  font-style:normal;width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;
+  background:var(--card-2);font-weight:800;color:var(--muted);
+}
+.stepper .st.done{color:var(--text);border-color:rgba(47,211,138,.4)}
+.stepper .st.done i{background:var(--green);color:#06291a}
+.stepper .st.current{color:var(--text);border-color:var(--gold)}
+.stepper .st.current i{background:var(--gold);color:#1a1205}
+
+/* ---------- تخطيط الأقسام ---------- */
+.layout{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;margin-bottom:20px;box-shadow:var(--shadow);
+}
+.panel-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.panel-head .num{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:900;
+  background:linear-gradient(135deg,var(--gold),var(--orange));color:#1a1205;
+}
+.panel-head h2{font-size:18px}
+.panel-head p{color:var(--muted);font-size:13px}
+.panel{scroll-margin-top:130px}
+.panel.locked{opacity:.45;pointer-events:none;filter:grayscale(.4)}
+
+/* ---------- الخطوة 1: رقم اللاعب ---------- */
+.id-row{display:flex;gap:10px}
+.id-row input{
+  flex:1;background:var(--bg-2);border:1px solid var(--line);color:var(--text);
+  border-radius:12px;padding:13px 14px;font-size:16px;letter-spacing:.05em;direction:ltr;text-align:right;
+  outline:none;transition:.2s;
+}
+.id-row input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(58,160,255,.18)}
+.btn{
+  border:0;border-radius:12px;padding:12px 20px;font-weight:800;font-size:15px;transition:.2s;
+}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{filter:brightness(1.1)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--orange));color:#1a1205}
+.btn-gold:hover{filter:brightness(1.07)}
+.btn-ghost{background:var(--card-2);color:var(--text);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.quick small{color:var(--muted)}
+.quick button{
+  background:var(--bg-2);border:1px dashed var(--line);color:var(--gold-2);
+  padding:5px 10px;border-radius:9px;font-size:13px;direction:ltr;
+}
+.quick button:hover{border-color:var(--gold)}
+.id-error{color:var(--red);font-size:13px;margin-top:8px;min-height:18px}
+
+.player-card{
+  display:none;margin-top:14px;align-items:center;gap:14px;
+  background:linear-gradient(90deg,rgba(47,211,138,.1),transparent);
+  border:1px solid rgba(47,211,138,.35);border-radius:14px;padding:14px;
+  animation:pop .35s ease;
+}
+.player-card.show{display:flex}
+.avatar{
+  width:54px;height:54px;border-radius:14px;flex:none;display:grid;place-items:center;
+  font-weight:900;font-size:22px;color:#fff;
+}
+.player-card .info{flex:1}
+.player-card .name{font-weight:800;font-size:17px}
+.player-card .meta{color:var(--muted);font-size:13px}
+.badge{
+  font-size:12px;font-weight:800;padding:4px 10px;border-radius:30px;
+  background:rgba(47,211,138,.15);color:var(--green);border:1px solid rgba(47,211,138,.4);white-space:nowrap;
+}
+
+/* ---------- الخطوة 2: الباقات ---------- */
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{
+  background:var(--bg-2);border:1px solid var(--line);color:var(--muted);
+  padding:7px 14px;border-radius:30px;font-weight:700;font-size:13px;
+}
+.tabs button.active{color:#1a1205;background:var(--gold);border-color:var(--gold)}
+.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.pack{
+  position:relative;background:linear-gradient(180deg,var(--card-2),var(--bg-2));
+  border:1.5px solid var(--line);border-radius:14px;padding:16px 12px 12px;text-align:center;
+  transition:.2s;cursor:pointer;user-select:none;
+}
+.pack:hover{transform:translateY(-3px);border-color:#3a4870}
+.pack.selected{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,192,74,.2),0 8px 24px rgba(245,192,74,.15)}
+.pack.selected::after{
+  content:"✓";position:absolute;top:8px;left:8px;width:22px;height:22px;border-radius:50%;
+  background:var(--gold);color:#1a1205;font-weight:900;font-size:13px;display:grid;place-items:center;
+}
+.pack .ribbon{
+  position:absolute;top:8px;right:8px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:6px;
+  background:var(--red);color:#fff;
+}
+.pack .ribbon.hot{background:var(--orange);color:#1a1205}
+.pack .coin{width:58px;height:58px;margin:8px auto 6px}
+.pack .amount{font-size:22px;font-weight:900;color:var(--gold-2)}
+.pack .bonus{font-size:12px;color:var(--green);font-weight:700;min-height:18px}
+.pack .price{margin-top:8px;font-weight:800;font-size:16px;white-space:nowrap}
+.pack .old{display:block;min-height:18px;color:var(--muted);text-decoration:line-through;font-size:12px;font-weight:500;white-space:nowrap}
+.pack .desc{font-size:12px;color:var(--muted)}
+
+/* ---------- الخطوة 3: وسائل الدفع ---------- */
+.methods{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.method{
+  display:flex;align-items:center;gap:12px;background:var(--bg-2);border:1.5px solid var(--line);
+  border-radius:14px;padding:13px;cursor:pointer;transition:.2s;
+}
+.method:hover{border-color:#3a4870}
+.method.selected{border-color:var(--blue);box-shadow:0 0 0 3px rgba(58,160,255,.18)}
+.method .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;flex:none}
+.method b{display:block;font-size:14px}
+.method small{color:var(--muted);font-size:12px}
+.note{
+  margin-top:12px;font-size:13px;color:var(--muted);background:rgba(58,160,255,.07);
+  border:1px solid rgba(58,160,255,.25);border-radius:12px;padding:10px 12px;
+}
+
+/* ---------- ملخص الطلب (جانبي) ---------- */
+.summary{position:sticky;top:110px}
+.summary h3{font-size:17px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.row span:first-child{color:var(--muted)}
+.row b{text-align:left}
+.total{display:flex;justify-content:space-between;align-items:center;margin:14px 0}
+.total span{color:var(--muted)}
+.total b{font-size:24px;color:var(--gold-2)}
+.summary .btn{width:100%;padding:14px;font-size:16px}
+.summary .hint{text-align:center;font-size:12px;color:var(--muted);margin-top:10px}
+
+/* ---------- النوافذ المنبثقة ---------- */
+.overlay{
+  position:fixed;inset:0;z-index:100;background:rgba(4,6,12,.78);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:18px;
+}
+.overlay.show{display:flex}
+.modal{
+  width:100%;max-width:460px;max-height:90vh;overflow:auto;background:var(--card);
+  border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow);animation:pop .3s ease;
+}
+.modal h3{font-size:20px;text-align:center}
+.modal .sub{color:var(--muted);text-align:center;font-size:13px;margin-top:4px}
+
+/* شاشة التحميل المتدرجة */
+.spinner{
+  width:64px;height:64px;margin:18px auto;border-radius:50%;
+  border:5px solid var(--line);border-top-color:var(--gold);border-left-color:var(--orange);
+  animation:spin .9s linear infinite;
+}
+.stages{list-style:none;margin-top:10px}
+.stages li{
+  display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;margin-bottom:8px;
+  background:var(--bg-2);border:1px solid var(--line);color:var(--muted);font-size:14px;transition:.3s;
+}
+.stages li .dot{
+  width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--card-2);font-size:12px;font-weight:900;
+}
+.stages li.active{color:var(--text);border-color:var(--gold)}
+.stages li.active .dot{background:transparent;border:3px solid var(--gold);border-top-color:transparent;animation:spin .8s linear infinite}
+.stages li.done{color:var(--text);border-color:rgba(47,211,138,.4)}
+.stages li.done .dot{background:var(--green);color:#06291a}
+.progress{height:8px;background:var(--bg-2);border-radius:20px;overflow:hidden;margin-top:12px}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--gold));transition:width .3s linear}
+
+/* شاشة النجاح */
+.success-icon{
+  width:76px;height:76px;margin:6px auto 12px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle,rgba(47,211,138,.3),rgba(47,211,138,.08));
+  border:2px solid var(--green);color:var(--green);font-size:38px;font-weight:900;animation:pop .4s ease;
+}
+.receipt{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:6px 14px;margin:16px 0}
+.receipt .row:last-child{border-bottom:0}
+.order-id{font-family:Consolas,monospace;direction:ltr;color:var(--gold-2)}
+.demo-stamp{
+  text-align:center;font-size:12px;font-weight:800;color:var(--orange);
+  border:1px dashed var(--orange);border-radius:10px;padding:6px;margin-bottom:12px;
+}
+.modal-actions{display:flex;gap:10px}
+.modal-actions .btn{flex:1}
+
+/* سجل الطلبات */
+.history-list{list-style:none;margin-top:14px}
+.history-list li{
+  background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;
+  display:flex;justify-content:space-between;gap:10px;font-size:13px;
+}
+.history-list .h-id{font-family:Consolas,monospace;direction:ltr;color:var(--gold-2);font-size:12px}
+.history-list .h-meta{color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:20px;font-size:14px}
+
+/* ---------- التذييل ---------- */
+footer{
+  text-align:center;color:var(--muted);font-size:13px;padding:24px 18px 40px;
+  border-top:1px solid var(--line);position:relative;z-index:1;
+}
+footer b{color:var(--orange)}
+
+/* ---------- الحركات ---------- */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* ---------- التجاوب مع الجوال ---------- */
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .summary{position:static}
+}
+@media (max-width:560px){
+  .nav-inner{flex-wrap:wrap}
+  .brand{font-size:17px}
+  .history-btn .txt{display:none}
+  .stepper .st b{display:none}
+  .stepper .st{justify-content:center}
+  .id-row{flex-direction:column}
+  .packs{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:24px 18px}
+  .nav{top:46px}
+}
+</style>
+</head>
+<body>
+
+<div class="watermark">DEMO</div>
+
+<!-- شريط تنبيه ثابت -->
+<div class="demo-ribbon">⚠️ موقع محاكاة تجريبي لأغراض العرض والاختبار فقط — جميع العمليات والأرقام والأسعار وهمية ولا يتم شحن أي شيء فعلياً</div>
+
+<!-- ============ الشريط العلوي ============ -->
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-logo">◆</div>
+      CAPJI Vault <small>DEMO</small>
+    </div>
+    <div class="nav-actions">
+      <div class="currency" id="currencySwitch">
+        <button data-cur="USD" class="active">USD</button>
+        <button data-cur="SAR">SAR</button>
+        <button data-cur="EGP">EGP</button>
+      </div>
+      <button class="history-btn" id="openHistory">🧾 <span class="txt">السجل</span><span id="historyCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ============ البانر الرئيسي ============ -->
+  <section class="hero">
+    <h1>اشحن <b>الشدات الوهمية</b> في ثوانٍ<br>تجربة واجهة شحن ألعاب Battle Royale</h1>
+    <p>واجهة عرض تفاعلية لتجربة خطوات الشحن: التحقق من اللاعب، اختيار الباقة، ثم إتمام الطلب — بدون أي اتصال حقيقي.</p>
+    <div class="hero-alert">🛑 موقع محاكاة تجريبي لأغراض العرض والاختبار فقط — جميع العمليات وهمية</div>
+    <div class="hero-tags">
+      <span>⚡ تسليم فوري (محاكاة)</span>
+      <span>🔒 لا يُطلب أي بيانات حقيقية</span>
+      <span>🎁 عروض وهمية</span>
+    </div>
+  </section>
+
+  <!-- ============ مؤشر الخطوات ============ -->
+  <div class="stepper" id="stepper">
+    <div class="st current" data-step="1"><i>1</i><b>رقم اللاعب</b></div>
+    <div class="st" data-step="2"><i>2</i><b>اختيار الباقة</b></div>
+    <div class="st" data-step="3"><i>3</i><b>الدفع الوهمي</b></div>
+  </div>
+
+  <div class="layout">
+    <div>
+      <!-- ============ الخطوة 1 ============ -->
+      <section class="panel" id="step1">
+        <div class="panel-head">
+          <div class="num">1</div>
+          <div><h2>أدخل رقم اللاعب (Player ID)</h2><p>أي رقم من 6 إلى 12 خانة يعمل — النتيجة وهمية بالكامل</p></div>
+        </div>
+        <div class="id-row">
+          <input id="playerId" type="text" inputmode="numeric" maxlength="12" placeholder="مثال: 5123456789" autocomplete="off">
+          <button class="btn btn-blue" id="verifyBtn">تحقق</button>
+        </div>
+        <div class="quick">
+          <small>أرقام تجربة سريعة:</small>
+          <button data-id="5123456789">5123456789</button>
+          <button data-id="7700112233">7700112233</button>
+          <button data-id="888888">888888</button>
+          <button data-id="4040404040">4040404040</button>
+        </div>
+        <div class="id-error" id="idError"></div>
+
+        <!-- بطاقة اللاعب بعد التحقق -->
+        <div class="player-card" id="playerCard">
+          <div class="avatar" id="pAvatar">A</div>
+          <div class="info">
+            <div class="name" id="pName">—</div>
+            <div class="meta">ID: <span id="pId" dir="ltr"></span> • السيرفر: <span id="pServer"></span> • المستوى <span id="pLevel"></span></div>
+          </div>
+          <span class="badge">● جاهز للشحن</span>
+        </div>
+      </section>
+
+      <!-- ============ الخطوة 2 ============ -->
+      <section class="panel locked" id="step2">
+        <div class="panel-head">
+          <div class="num">2</div>
+          <div><h2>اختر باقة الشدات</h2><p>الأسعار والخصومات افتراضية لأغراض العرض</p></div>
+        </div>
+        <div class="tabs" id="tabs">
+          <button data-tab="packs" class="active">الباقات</button>
+          <button data-tab="offers">عروض خاصة</button>
+        </div>
+        <div class="packs" id="packsGrid"></div>
+      </section>
+
+      <!-- ============ الخطوة 3 ============ -->
+      <section class="panel locked" id="step3">
+        <div class="panel-head">
+          <div class="num">3</div>
+          <div><h2>اختر وسيلة الدفع الوهمية</h2><p>لا توجد أي بوابة دفع — مجرد اختيار شكلي</p></div>
+        </div>
+        <div class="methods" id="methods"></div>
+        <div class="note">ℹ️ هذا الموقع لا يطلب ولا يحفظ أي رقم بطاقة أو كلمة مرور أو بيانات بنكية. إذا طلب منك أي موقع مشابه ذلك فتأكد من أنه الموقع الرسمي.</div>
+      </section>
+    </div>
+
+    <!-- ============ ملخص الطلب ============ -->
+    <aside class="panel summary">
+      <h3>🧾 ملخص الطلب</h3>
+      <div class="row"><span>اللاعب</span><b id="sPlayer">—</b></div>
+      <div class="row"><span>الباقة</span><b id="sPack">—</b></div>
+      <div class="row"><span>المكافأة</span><b id="sBonus">—</b></div>
+      <div class="row"><span>وسيلة الدفع</span><b id="sMethod">—</b></div>
+      <div class="row"><span>الخصم الوهمي</span><b id="sDiscount">—</b></div>
+      <div class="total"><span>الإجمالي (وهمي)</span><b id="sTotal">0.00</b></div>
+      <button class="btn btn-gold" id="payBtn" disabled>إتمام الشحن (تجريبي)</button>
+      <div class="hint" id="payHint">أكمل الخطوات الثلاث لتفعيل الزر</div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  © CAPJI Vault <b>DEMO</b> — مشروع واجهة تجريبي. غير مرتبط بأي لعبة أو شركة أو متجر رسمي، ولا يبيع أي منتج حقيقي.
+</footer>
+
+<!-- ============ نافذة المعالجة ============ -->
+<div class="overlay" id="processing">
+  <div class="modal">
+    <h3>جاري تنفيذ الشحن التجريبي</h3>
+    <div class="sub">محاكاة فقط — لا يتم إرسال أي بيانات</div>
+    <div class="spinner"></div>
+    <ul class="stages" id="stages">
+      <li><span class="dot">1</span>التحقق من الحساب</li>
+      <li><span class="dot">2</span>معالجة الطلب</li>
+      <li><span class="dot">3</span>إرسال الشدات الوهمية</li>
+    </ul>
+    <div class="progress"><div id="progressBar"></div></div>
+  </div>
+</div>
+
+<!-- ============ نافذة النجاح ============ -->
+<div class="overlay" id="success">
+  <div class="modal">
+    <div class="success-icon">✓</div>
+    <h3>تم الشحن التجريبي بنجاح!</h3>
+    <div class="sub">تمت إضافة الشدات الوهمية إلى الحساب الوهمي</div>
+    <div class="receipt">
+      <div class="row"><span>رقم الطلب</span><b class="order-id" id="rOrder"></b></div>
+      <div class="row"><span>اللاعب</span><b id="rPlayer"></b></div>
+      <div class="row"><span>الباقة</span><b id="rPack"></b></div>
+      <div class="row"><span>وسيلة الدفع</span><b id="rMethod"></b></div>
+      <div class="row"><span>المبلغ (وهمي)</span><b id="rTotal"></b></div>
+      <div class="row"><span>الوقت</span><b id="rTime"></b></div>
+    </div>
+    <div class="demo-stamp">🧪 عملية وهمية — لا قيمة مالية لها</div>
+    <div class="modal-actions">
+      <button class="btn btn-gold" id="newOrder">شحن تجريبي جديد</button>
+      <button class="btn btn-ghost" id="showHistoryFromSuccess">سجل الطلبات</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ نافذة السجل ============ -->
+<div class="overlay" id="history">
+  <div class="modal">
+    <h3>🧾 سجل الطلبات الوهمية</h3>
+    <div class="sub">الطلبات المنفذة في هذه الجلسة فقط</div>
+    <ul class="history-list" id="historyList"></ul>
+    <div class="modal-actions" style="margin-top:12px">
+      <button class="btn btn-ghost" id="clearHistory">مسح السجل</button>
+      <button class="btn btn-blue" id="closeHistory">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   منطق موقع المحاكاة — كل البيانات أدناه وهمية
+   ========================================================= */
+
+/* ---------- 1) البيانات الوهمية ---------- */
+
+// أسعار صرف افتراضية (ليست أسعاراً حقيقية)
+const CURRENCIES = {
+  USD: { rate: 1,    symbol: "$",   label: "USD" },
+  SAR: { rate: 3.75, symbol: "ر.س", label: "SAR" },
+  EGP: { rate: 48,   symbol: "ج.م", label: "EGP" }
+};
+
+// الباقات الأساسية (السعر الأساسي بالدولار الوهمي)
+const PACKS = [
+  { id: "p60",   amount: 60,   bonus: 0,    price: 0.99,  old: null,   tag: null },
+  { id: "p300",  amount: 300,  bonus: 25,   price: 4.99,  old: 5.49,   tag: null },
+  { id: "p600",  amount: 600,  bonus: 60,   price: 9.49,  old: 9.99,   tag: "الأكثر طلباً", hot: true },
+  { id: "p1500", amount: 1500, bonus: 300,  price: 22.99, old: 24.99,  tag: "-8%" },
+  { id: "p3000", amount: 3000, bonus: 850,  price: 44.99, old: 49.99,  tag: "-10%" },
+  { id: "p6000", amount: 6000, bonus: 2100, price: 84.99, old: 99.99,  tag: "-15%" }
+];
+
+// العروض الخاصة الوهمية
+const OFFERS = [
+  { id: "o1", amount: 120,  bonus: 60,   price: 1.49,  old: 2.99,  tag: "عرض أول شحن", hot: true, desc: "مرة واحدة لكل لاعب" },
+  { id: "o2", amount: 700,  bonus: 210,  price: 9.99,  old: 13.99, tag: "عرض أسبوعي", desc: "ينتهي خلال 3 أيام (وهمي)" },
+  { id: "o3", amount: 2000, bonus: 800,  price: 24.99, old: 34.99, tag: "-28%", desc: "باقة نهاية الأسبوع" },
+  { id: "o4", amount: 9000, bonus: 4000, price: 119.99,old: 169.99,tag: "عرض VIP", hot: true, desc: "أكبر باقة تجريبية" }
+];
+
+// وسائل الدفع الوهمية (اختيار شكلي فقط، بدون أي حقول إدخال)
+const METHODS = [
+  { id: "card",   name: "بطاقة تجريبية", sub: "Test Card (وهمية)",   color: "#3aa0ff", icon: "💳", fee: 0 },
+  { id: "wallet", name: "محفظة وهمية",  sub: "Demo Wallet",          color: "#ff8a1f", icon: "👛", fee: 0 },
+  { id: "credit", name: "رصيد محاكاة",  sub: "رصيد افتراضي: 500$",   color: "#2fd38a", icon: "🪙", fee: 0 }
+];
+
+// أجزاء لتوليد أسماء لاعبين وهمية
+const NAME_A = ["Shadow","Falcon","Ghost","Sniper","Viper","Storm","Raven","Blaze","Titan","Nova","Hunter","Phantom"];
+const NAME_B = ["X","YE","_Pro","King","07","Ace","Zero","Fury","Wolf","Legend","999","Elite"];
+const SERVERS = ["الشرق الأوسط","آسيا","أوروبا","أمريكا الشمالية","أمريكا الجنوبية"];
+const COLORS  = ["#3aa0ff","#ff8a1f","#a66bff","#2fd38a","#ff5d6c","#f5c04a"];
+
+/* ---------- 2) حالة التطبيق ---------- */
+const state = {
+  currency: "USD",
+  player: null,   // { id, name, server, level, color }
+  pack: null,     // الباقة المختارة
+  method: null,   // وسيلة الدفع المختارة
+  tab: "packs",
+  history: loadHistory()
+};
+
+/* ---------- 3) أدوات مساعدة ---------- */
+const $ = (sel) => document.querySelector(sel);
+
+// تحويل السعر للعملة المختارة وتنسيقه
+function money(usd) {
+  const c = CURRENCIES[state.currency];
+  const v = usd * c.rate;
+  const fixed = v >= 1000 ? v.toFixed(0) : v.toFixed(2);
+  const num = Number(fixed).toLocaleString("en-US", { minimumFractionDigits: v >= 1000 ? 0 : 2 });
+  return state.currency === "USD" ? `$${num}` : `${num} ${c.symbol}`;
+}
+
+// تجزئة بسيطة لتحويل رقم اللاعب إلى قيمة ثابتة (نفس الرقم = نفس الاسم دائماً)
+function hash(str) {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
+  return h;
+}
+
+// رسم أيقونة "عملة" أصلية بسيطة بـ SVG
+function coinSVG(big) {
+  return `<svg class="coin" viewBox="0 0 64 64" aria-hidden="true">
+    <defs><linearGradient id="g${big}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe9a6"/><stop offset=".5" stop-color="#f5c04a"/><stop offset="1" stop-color="#d9811a"/>
+    </linearGradient></defs>
+    ${big ? '<circle cx="46" cy="18" r="12" fill="url(#g'+big+')" opacity=".7"/>' : ''}
+    <polygon points="32,6 54,19 54,45 32,58 10,45 10,19" fill="url(#g${big})" stroke="#8a5310" stroke-width="2"/>
+    <polygon points="32,15 46,23 46,41 32,49 18,41 18,23" fill="none" stroke="#fff6d6" stroke-width="2" opacity=".7"/>
+    <text x="32" y="38" text-anchor="middle" font-size="14" font-weight="900" fill="#6b3d06">◆</text>
+  </svg>`;
+}
+
+// حفظ/قراءة السجل للجلسة الحالية فقط (مع حماية في حال عدم توفر التخزين)
+function loadHistory() {
+  try { return JSON.parse(sessionStorage.getItem("vault_demo_history")) || []; }
+  catch (e) { return []; }
+}
+function saveHistory() {
+  try { sessionStorage.setItem("vault_demo_history", JSON.stringify(state.history)); } catch (e) {}
+}
+
+/* ---------- 4) الخطوة 1: التحقق من رقم اللاعب ---------- */
+function verifyPlayer() {
+  const id = $("#playerId").value.trim();
+  const err = $("#idError");
+  err.textContent = "";
+
+  if (!/^\d{6,12}$/.test(id)) {
+    err.textContent = "الرجاء إدخال رقم مكوّن من 6 إلى 12 خانة (أرقام فقط).";
+    return;
+  }
+
+  const btn = $("#verifyBtn");
+  btn.disabled = true;
+  btn.textContent = "جارٍ التحقق...";
+
+  // محاكاة تأخير بسيط كأنه طلب للخادم
+  setTimeout(() => {
+    const h = hash(id);
+    state.player = {
+      id,
+      name: NAME_A[h % NAME_A.length] + NAME_B[(h >> 4) % NAME_B.length],
+      server: SERVERS[(h >> 8) % SERVERS.length],
+      level: 20 + ((h >> 12) % 80),
+      color: COLORS[(h >> 3) % COLORS.length]
+    };
+    renderPlayer();
+    btn.disabled = false;
+    btn.textContent = "تحقق";
+    updateUI();
+    // انتقال سلس للخطوة التالية
+    setTimeout(() => $("#step2").scrollIntoView({ behavior: "smooth", block: "start" }), 250);
+  }, 700);
+}
+
+function renderPlayer() {
+  const p = state.player;
+  $("#pAvatar").textContent = p.name[0];
+  $("#pAvatar").style.background = `linear-gradient(135deg, ${p.color}, #1c2438)`;
+  $("#pName").textContent = p.name;
+  $("#pId").textContent = p.id;
+  $("#pServer").textContent = p.server;
+  $("#pLevel").textContent = p.level;
+  $("#playerCard").classList.add("show");
+}
+
+/* ---------- 5) الخطوة 2: عرض الباقات ---------- */
+function renderPacks() {
+  const list = state.tab === "packs" ? PACKS : OFFERS;
+  $("#packsGrid").innerHTML = list.map((p, i) => `
+    <div class="pack ${state.pack && state.pack.id === p.id ? "selected" : ""}" data-id="${p.id}">
+      ${p.tag ? `<span class="ribbon ${p.hot ? "hot" : ""}">${p.tag}</span>` : ""}
+      ${coinSVG(p.amount >= 1500 ? i + 1 : 0)}
+      <div class="amount">${p.amount.toLocaleString("en-US")}</div>
+      <div class="bonus">${p.bonus ? `+${p.bonus.toLocaleString("en-US")} مكافأة` : "&nbsp;"}</div>
+      ${p.desc ? `<div class="desc">${p.desc}</div>` : ""}
+      <div class="price">${money(p.price)}</div>
+      <span class="old"${p.old ? "" : ' style="text-decoration:none"'}>${p.old ? money(p.old) : "&nbsp;"}</span>
+    </div>`).join("");
+}
+
+function selectPack(id) {
+  state.pack = [...PACKS, ...OFFERS].find(p => p.id === id);
+  renderPacks();
+  updateUI();
+}
+
+/* ---------- 6) الخطوة 3: وسائل الدفع ---------- */
+function renderMethods() {
+  $("#methods").innerHTML = METHODS.map(m => `
+    <div class="method ${state.method && state.method.id === m.id ? "selected" : ""}" data-id="${m.id}">
+      <div class="ic" style="background:${m.color}22;border:1px solid ${m.color}66;font-size:20px">${m.icon}</div>
+      <div><b>${m.name}</b><small>${m.sub}</small></div>
+    </div>`).join("");
+}
+
+function selectMethod(id) {
+  state.method = METHODS.find(m => m.id === id);
+  renderMethods();
+  updateUI();
+}
+
+/* ---------- 7) تحديث الواجهة والملخص ---------- */
+function updateUI() {
+  const { player, pack, method } = state;
+
+  // فتح/قفل الأقسام حسب التقدم
+  $("#step2").classList.toggle("locked", !player);
+  $("#step3").classList.toggle("locked", !(player && pack));
+
+  // مؤشر الخطوات
+  const doneCount = player ? (pack ? (method ? 3 : 2) : 1) : 0;
+  document.querySelectorAll("#stepper .st").forEach(el => {
+    const n = +el.dataset.step;
+    el.classList.toggle("done", n <= doneCount);
+    el.classList.toggle("current", n === doneCount + 1);
+  });
+
+  // الملخص
+  $("#sPlayer").textContent = player ? player.name : "—";
+  $("#sPack").textContent = pack ? `${pack.amount.toLocaleString("en-US")} شدة` : "—";
+  $("#sBonus").textContent = pack && pack.bonus ? `+${pack.bonus.toLocaleString("en-US")}` : "—";
+  $("#sMethod").textContent = method ? method.name : "—";
+  $("#sDiscount").textContent = pack && pack.old ? `- ${money(pack.old - pack.price)}` : "—";
+  $("#sTotal").textContent = pack ? money(pack.price) : money(0);
+
+  const ready = player && pack && method;
+  $("#payBtn").disabled = !ready;
+  $("#payHint").textContent = ready ? "لن يتم خصم أي مبلغ — العملية وهمية" : "أكمل الخطوات الثلاث لتفعيل الزر";
+  $("#historyCount").textContent = state.history.length;
+}
+
+/* ---------- 8) محاكاة إتمام الشحن ---------- */
+function startCheckout() {
+  const overlay = $("#processing");
+  const items = [...document.querySelectorAll("#stages li")];
+  const bar = $("#progressBar");
+  items.forEach(li => li.className = "");
+  bar.style.width = "0%";
+  overlay.classList.add("show");
+
+  const STEP_MS = 1300; // مدة كل مرحلة
+  items.forEach((li, i) => {
+    setTimeout(() => {
+      if (i > 0) items[i - 1].className = "done";
+      li.className = "active";
+      bar.style.width = `${((i + 1) / items.length) * 100}%`;
+    }, i * STEP_MS);
+  });
+
+  // بعد انتهاء المراحل: إنشاء الطلب الوهمي وعرض النجاح
+  setTimeout(() => {
+    items[items.length - 1].className = "done";
+    setTimeout(() => {
+      overlay.classList.remove("show");
+      finishOrder();
+    }, 400);
+  }, items.length * STEP_MS);
+}
+
+// توليد رقم طلب وهمي مثل: DEMO-20261201-4F7K2
+function makeOrderId() {
+  const d = new Date();
+  const date = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+  const rand = Math.random().toString(36).slice(2, 7).toUpperCase();
+  return `DEMO-${date}-${rand}`;
+}
+
+function finishOrder() {
+  const { player, pack, method } = state;
+  const order = {
+    id: makeOrderId(),
+    player: player.name,
+    playerId: player.id,
+    amount: pack.amount,
+    bonus: pack.bonus,
+    priceUSD: pack.price,
+    currency: state.currency,
+    method: method.name,
+    time: new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+  };
+  state.history.unshift(order);
+  saveHistory();
+
+  // تعبئة الإيصال
+  $("#rOrder").textContent = order.id;
+  $("#rPlayer").textContent = `${order.player} (${order.playerId})`;
+  $("#rPack").textContent = `${order.amount.toLocaleString("en-US")} + ${order.bonus.toLocaleString("en-US")} شدة`;
+  $("#rMethod").textContent = order.method;
+  $("#rTotal").textContent = money(order.priceUSD);
+  $("#rTime").textContent = order.time;
+
+  $("#success").classList.add("show");
+  updateUI();
+}
+
+// بدء شحن تجريبي جديد (يحتفظ باللاعب ويعيد تعيين الباقة والدفع)
+function newOrder() {
+  state.pack = null;
+  state.method = null;
+  renderPacks();
+  renderMethods();
+  updateUI();
+  $("#success").classList.remove("show");
+  $("#step2").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ---------- 9) سجل الطلبات ---------- */
+function openHistory() {
+  const list = $("#historyList");
+  if (!state.history.length) {
+    list.innerHTML = `<li class="empty" style="display:block">لا توجد طلبات وهمية بعد</li>`;
+  } else {
+    list.innerHTML = state.history.map(o => `
+      <li>
+        <div>
+          <div class="h-id">${o.id}</div>
+          <div class="h-meta">${o.player} • ${o.method} • ${o.time}</div>
+        </div>
+        <div style="text-align:left">
+          <b>${(o.amount + o.bonus).toLocaleString("en-US")}</b> شدة
+          <div class="h-meta">${money(o.priceUSD)}</div>
+        </div>
+      </li>`).join("");
+  }
+  $("#history").classList.add("show");
+}
+
+/* ---------- 10) ربط الأحداث ---------- */
+$("#verifyBtn").addEventListener("click", verifyPlayer);
+$("#playerId").addEventListener("keydown", e => { if (e.key === "Enter") verifyPlayer(); });
+$("#playerId").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, ""); });
+
+// أرقام التجربة السريعة
+document.querySelectorAll(".quick button").forEach(b =>
+  b.addEventListener("click", () => { $("#playerId").value = b.dataset.id; verifyPlayer(); })
+);
+
+// اختيار الباقة
+$("#packsGrid").addEventListener("click", e => {
+  const card = e.target.closest(".pack");
+  if (card) selectPack(card.dataset.id);
+});
+
+// تبويبات الباقات/العروض
+document.querySelectorAll("#tabs button").forEach(b =>
+  b.addEventListener("click", () => {
+    state.tab = b.dataset.tab;
+    document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("active", x === b));
+    renderPacks();
+  })
+);
+
+// اختيار وسيلة الدفع
+$("#methods").addEventListener("click", e => {
+  const m = e.target.closest(".method");
+  if (m) selectMethod(m.dataset.id);
+});
+
+// تغيير العملة الوهمية
+document.querySelectorAll("#currencySwitch button").forEach(b =>
+  b.addEventListener("click", () => {
+    state.currency = b.dataset.cur;
+    document.querySelectorAll("#currencySwitch button").forEach(x => x.classList.toggle("active", x === b));
+    renderPacks();
+    updateUI();
+  })
+);
+
+// أزرار النوافذ
+$("#payBtn").addEventListener("click", startCheckout);
+$("#newOrder").addEventListener("click", newOrder);
+$("#openHistory").addEventListener("click", openHistory);
+$("#showHistoryFromSuccess").addEventListener("click", () => { $("#success").classList.remove("show"); openHistory(); });
+$("#closeHistory").addEventListener("click", () => $("#history").classList.remove("show"));
+$("#clearHistory").addEventListener("click", () => { state.history = []; saveHistory(); openHistory(); updateUI(); });
+$("#history").addEventListener("click", e => { if (e.target.id === "history") e.target.classList.remove("show"); });
+
+/* ---------- 11) التشغيل الأولي ---------- */
+renderPacks();
+renderMethods();
+updateUI();
+</script>
+</body>
+</html>
