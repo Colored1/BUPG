@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- موقع محاكاة: نمنع محركات البحث من فهرسته -->
+<!-- قالب للتطوير: نمنع محركات البحث من فهرسته مؤقتاً -->
 <meta name="robots" content="noindex, nofollow">
-<title>CAPJI Vault Demo — موقع محاكاة تجريبي</title>
+<title>قالب متجر — للتطوير</title>
 <style>
 /* =========================================================
-   CAPJI Vault Demo — موقع محاكاة تجريبي فقط
-   لا يوجد أي اتصال بخوادم أو بوابات دفع. كل شيء يعمل في المتصفح.
+   قالب واجهة متجر إلكتروني — للتطوير
+   كل النصوص الظاهرة للمستخدم مجمّعة في كائن TEXT أعلى الكود البرمجي
+   (قسم "1) نصوص الواجهة" بالأسفل) لتعبئتها لاحقاً.
    ========================================================= */
 
 /* ---------- المتغيرات (الألوان والمقاسات) ---------- */
@@ -46,7 +47,6 @@ body{
 button{font-family:inherit;cursor:pointer}
 input{font-family:inherit}
 
-/* علامة مائية ثابتة تؤكد أن الصفحة تجريبية */
 .watermark{
   position:fixed;inset:0;pointer-events:none;z-index:0;
   display:flex;align-items:center;justify-content:center;
@@ -54,7 +54,6 @@ input{font-family:inherit}
   color:rgba(255,255,255,.025);transform:rotate(-18deg);user-select:none;
 }
 
-/* ---------- شريط التنبيه العلوي ---------- */
 .demo-ribbon{
   position:sticky;top:0;z-index:60;
   background:repeating-linear-gradient(45deg,#ff8a1f 0 14px,#f5c04a 14px 28px);
@@ -96,7 +95,6 @@ input{font-family:inherit}
   background:var(--blue);color:#fff;border-radius:20px;padding:0 7px;margin-inline-start:4px;font-size:12px;
 }
 
-/* ---------- الحاوية العامة ---------- */
 .container{max-width:1150px;margin:auto;padding:22px 18px 60px;position:relative;z-index:1}
 
 /* ---------- البانر الرئيسي ---------- */
@@ -108,7 +106,7 @@ input{font-family:inherit}
     linear-gradient(180deg,#1a2136,#121827);
   border:1px solid var(--line);box-shadow:var(--shadow);
 }
-.hero::after{ /* شكل زخرفي */
+.hero::after{
   content:"";position:absolute;width:340px;height:340px;left:-80px;top:-120px;
   border-radius:50%;border:40px solid rgba(245,192,74,.08);
 }
@@ -147,6 +145,7 @@ input{font-family:inherit}
 .panel{
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   padding:20px;margin-bottom:20px;box-shadow:var(--shadow);
+  scroll-margin-top:130px;
 }
 .panel-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .panel-head .num{
@@ -155,10 +154,9 @@ input{font-family:inherit}
 }
 .panel-head h2{font-size:18px}
 .panel-head p{color:var(--muted);font-size:13px}
-.panel{scroll-margin-top:130px}
 .panel.locked{opacity:.45;pointer-events:none;filter:grayscale(.4)}
 
-/* ---------- الخطوة 1: رقم اللاعب ---------- */
+/* ---------- الخطوة 1 ---------- */
 .id-row{display:flex;gap:10px}
 .id-row input{
   flex:1;background:var(--bg-2);border:1px solid var(--line);color:var(--text);
@@ -204,7 +202,7 @@ input{font-family:inherit}
   background:rgba(47,211,138,.15);color:var(--green);border:1px solid rgba(47,211,138,.4);white-space:nowrap;
 }
 
-/* ---------- الخطوة 2: الباقات ---------- */
+/* ---------- الخطوة 2 ---------- */
 .tabs{display:flex;gap:8px;margin-bottom:14px}
 .tabs button{
   background:var(--bg-2);border:1px solid var(--line);color:var(--muted);
@@ -235,7 +233,7 @@ input{font-family:inherit}
 .pack .old{display:block;min-height:18px;color:var(--muted);text-decoration:line-through;font-size:12px;font-weight:500;white-space:nowrap}
 .pack .desc{font-size:12px;color:var(--muted)}
 
-/* ---------- الخطوة 3: وسائل الدفع ---------- */
+/* ---------- الخطوة 3 ---------- */
 .methods{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
 .method{
   display:flex;align-items:center;gap:12px;background:var(--bg-2);border:1.5px solid var(--line);
@@ -251,7 +249,7 @@ input{font-family:inherit}
   border:1px solid rgba(58,160,255,.25);border-radius:12px;padding:10px 12px;
 }
 
-/* ---------- ملخص الطلب (جانبي) ---------- */
+/* ---------- ملخص الطلب ---------- */
 .summary{position:sticky;top:110px}
 .summary h3{font-size:17px;margin-bottom:12px}
 .row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
@@ -276,7 +274,6 @@ input{font-family:inherit}
 .modal h3{font-size:20px;text-align:center}
 .modal .sub{color:var(--muted);text-align:center;font-size:13px;margin-top:4px}
 
-/* شاشة التحميل المتدرجة */
 .spinner{
   width:64px;height:64px;margin:18px auto;border-radius:50%;
   border:5px solid var(--line);border-top-color:var(--gold);border-left-color:var(--orange);
@@ -298,7 +295,6 @@ input{font-family:inherit}
 .progress{height:8px;background:var(--bg-2);border-radius:20px;overflow:hidden;margin-top:12px}
 .progress div{height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--gold));transition:width .3s linear}
 
-/* شاشة النجاح */
 .success-icon{
   width:76px;height:76px;margin:6px auto 12px;border-radius:50%;display:grid;place-items:center;
   background:radial-gradient(circle,rgba(47,211,138,.3),rgba(47,211,138,.08));
@@ -314,7 +310,6 @@ input{font-family:inherit}
 .modal-actions{display:flex;gap:10px}
 .modal-actions .btn{flex:1}
 
-/* سجل الطلبات */
 .history-list{list-style:none;margin-top:14px}
 .history-list li{
   background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;
@@ -324,18 +319,15 @@ input{font-family:inherit}
 .history-list .h-meta{color:var(--muted)}
 .empty{text-align:center;color:var(--muted);padding:20px;font-size:14px}
 
-/* ---------- التذييل ---------- */
 footer{
   text-align:center;color:var(--muted);font-size:13px;padding:24px 18px 40px;
   border-top:1px solid var(--line);position:relative;z-index:1;
 }
 footer b{color:var(--orange)}
 
-/* ---------- الحركات ---------- */
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
 
-/* ---------- التجاوب مع الجوال ---------- */
 @media (max-width:900px){
   .layout{grid-template-columns:1fr}
   .summary{position:static}
@@ -357,15 +349,14 @@ footer b{color:var(--orange)}
 
 <div class="watermark">DEMO</div>
 
-<!-- شريط تنبيه ثابت -->
-<div class="demo-ribbon">⚠️ موقع محاكاة تجريبي لأغراض العرض والاختبار فقط — جميع العمليات والأرقام والأسعار وهمية ولا يتم شحن أي شيء فعلياً</div>
+<!-- شريط ثابت: لا يُعدَّل عبر TEXT — انظر التعليق أعلى كائن TEXT بالأسفل -->
+<div class="demo-ribbon">⚠️ هذا قالب تطوير لم يُربط بعد ببوابة دفع أو خادم حقيقي — جميع العمليات حالياً محاكاة فقط</div>
 
-<!-- ============ الشريط العلوي ============ -->
 <header class="nav">
   <div class="nav-inner">
     <div class="brand">
       <div class="brand-logo">◆</div>
-      CAPJI Vault <small>DEMO</small>
+      <span id="t-brandName"></span> <small>DEMO</small>
     </div>
     <div class="nav-actions">
       <div class="currency" id="currencySwitch">
@@ -373,30 +364,29 @@ footer b{color:var(--orange)}
         <button data-cur="SAR">SAR</button>
         <button data-cur="EGP">EGP</button>
       </div>
-      <button class="history-btn" id="openHistory">🧾 <span class="txt">السجل</span><span id="historyCount">0</span></button>
+      <button class="history-btn" id="openHistory">🧾 <span class="txt" id="t-historyLabel"></span><span id="historyCount">0</span></button>
     </div>
   </div>
 </header>
 
 <main class="container">
 
-  <!-- ============ البانر الرئيسي ============ -->
   <section class="hero">
-    <h1>اشحن <b>الشدات الوهمية</b> في ثوانٍ<br>تجربة واجهة شحن ألعاب Battle Royale</h1>
-    <p>واجهة عرض تفاعلية لتجربة خطوات الشحن: التحقق من اللاعب، اختيار الباقة، ثم إتمام الطلب — بدون أي اتصال حقيقي.</p>
-    <div class="hero-alert">🛑 موقع محاكاة تجريبي لأغراض العرض والاختبار فقط — جميع العمليات وهمية</div>
+    <h1 id="t-heroTitle"></h1>
+    <p id="t-heroDesc"></p>
+    <!-- ثابت: لا يُعدَّل عبر TEXT -->
+    <div class="hero-alert">🛑 قالب تطوير — غير متصل ببوابة دفع حقيقية بعد</div>
     <div class="hero-tags">
-      <span>⚡ تسليم فوري (محاكاة)</span>
-      <span>🔒 لا يُطلب أي بيانات حقيقية</span>
-      <span>🎁 عروض وهمية</span>
+      <span id="t-heroTag1"></span>
+      <span id="t-heroTag2"></span>
+      <span id="t-heroTag3"></span>
     </div>
   </section>
 
-  <!-- ============ مؤشر الخطوات ============ -->
   <div class="stepper" id="stepper">
-    <div class="st current" data-step="1"><i>1</i><b>رقم اللاعب</b></div>
-    <div class="st" data-step="2"><i>2</i><b>اختيار الباقة</b></div>
-    <div class="st" data-step="3"><i>3</i><b>الدفع الوهمي</b></div>
+    <div class="st current" data-step="1"><i>1</i><b id="t-stepLabel1"></b></div>
+    <div class="st" data-step="2"><i>2</i><b id="t-stepLabel2"></b></div>
+    <div class="st" data-step="3"><i>3</i><b id="t-stepLabel3"></b></div>
   </div>
 
   <div class="layout">
@@ -405,14 +395,14 @@ footer b{color:var(--orange)}
       <section class="panel" id="step1">
         <div class="panel-head">
           <div class="num">1</div>
-          <div><h2>أدخل رقم اللاعب (Player ID)</h2><p>أي رقم من 6 إلى 12 خانة يعمل — النتيجة وهمية بالكامل</p></div>
+          <div><h2 id="t-step1Title"></h2><p id="t-step1Desc"></p></div>
         </div>
         <div class="id-row">
-          <input id="playerId" type="text" inputmode="numeric" maxlength="12" placeholder="مثال: 5123456789" autocomplete="off">
-          <button class="btn btn-blue" id="verifyBtn">تحقق</button>
+          <input id="playerId" type="text" inputmode="numeric" maxlength="12" autocomplete="off">
+          <button class="btn btn-blue" id="verifyBtn"></button>
         </div>
         <div class="quick">
-          <small>أرقام تجربة سريعة:</small>
+          <small id="t-quickIdsLabel"></small>
           <button data-id="5123456789">5123456789</button>
           <button data-id="7700112233">7700112233</button>
           <button data-id="888888">888888</button>
@@ -420,14 +410,13 @@ footer b{color:var(--orange)}
         </div>
         <div class="id-error" id="idError"></div>
 
-        <!-- بطاقة اللاعب بعد التحقق -->
         <div class="player-card" id="playerCard">
           <div class="avatar" id="pAvatar">A</div>
           <div class="info">
             <div class="name" id="pName">—</div>
-            <div class="meta">ID: <span id="pId" dir="ltr"></span> • السيرفر: <span id="pServer"></span> • المستوى <span id="pLevel"></span></div>
+            <div class="meta" id="playerMetaLine"></div>
           </div>
-          <span class="badge">● جاهز للشحن</span>
+          <span class="badge" id="t-readyBadge"></span>
         </div>
       </section>
 
@@ -435,11 +424,11 @@ footer b{color:var(--orange)}
       <section class="panel locked" id="step2">
         <div class="panel-head">
           <div class="num">2</div>
-          <div><h2>اختر باقة الشدات</h2><p>الأسعار والخصومات افتراضية لأغراض العرض</p></div>
+          <div><h2 id="t-step2Title"></h2><p id="t-step2Desc"></p></div>
         </div>
         <div class="tabs" id="tabs">
-          <button data-tab="packs" class="active">الباقات</button>
-          <button data-tab="offers">عروض خاصة</button>
+          <button data-tab="packs" class="active" id="t-tabPacks"></button>
+          <button data-tab="offers" id="t-tabOffers"></button>
         </div>
         <div class="packs" id="packsGrid"></div>
       </section>
@@ -448,42 +437,41 @@ footer b{color:var(--orange)}
       <section class="panel locked" id="step3">
         <div class="panel-head">
           <div class="num">3</div>
-          <div><h2>اختر وسيلة الدفع الوهمية</h2><p>لا توجد أي بوابة دفع — مجرد اختيار شكلي</p></div>
+          <div><h2 id="t-step3Title"></h2><p id="t-step3Desc"></p></div>
         </div>
         <div class="methods" id="methods"></div>
-        <div class="note">ℹ️ هذا الموقع لا يطلب ولا يحفظ أي رقم بطاقة أو كلمة مرور أو بيانات بنكية. إذا طلب منك أي موقع مشابه ذلك فتأكد من أنه الموقع الرسمي.</div>
+        <div class="note" id="t-paymentNote"></div>
       </section>
     </div>
 
     <!-- ============ ملخص الطلب ============ -->
     <aside class="panel summary">
-      <h3>🧾 ملخص الطلب</h3>
-      <div class="row"><span>اللاعب</span><b id="sPlayer">—</b></div>
-      <div class="row"><span>الباقة</span><b id="sPack">—</b></div>
-      <div class="row"><span>المكافأة</span><b id="sBonus">—</b></div>
-      <div class="row"><span>وسيلة الدفع</span><b id="sMethod">—</b></div>
-      <div class="row"><span>الخصم الوهمي</span><b id="sDiscount">—</b></div>
-      <div class="total"><span>الإجمالي (وهمي)</span><b id="sTotal">0.00</b></div>
-      <button class="btn btn-gold" id="payBtn" disabled>إتمام الشحن (تجريبي)</button>
-      <div class="hint" id="payHint">أكمل الخطوات الثلاث لتفعيل الزر</div>
+      <h3 id="t-summaryTitle"></h3>
+      <div class="row"><span id="t-sumPlayerLabel"></span><b id="sPlayer">—</b></div>
+      <div class="row"><span id="t-sumPackLabel"></span><b id="sPack">—</b></div>
+      <div class="row"><span id="t-sumBonusLabel"></span><b id="sBonus">—</b></div>
+      <div class="row"><span id="t-sumMethodLabel"></span><b id="sMethod">—</b></div>
+      <div class="row"><span id="t-sumDiscountLabel"></span><b id="sDiscount">—</b></div>
+      <div class="total"><span id="t-sumTotalLabel"></span><b id="sTotal">0.00</b></div>
+      <button class="btn btn-gold" id="payBtn" disabled></button>
+      <div class="hint" id="payHint"></div>
     </aside>
   </div>
 </main>
 
-<footer>
-  © CAPJI Vault <b>DEMO</b> — مشروع واجهة تجريبي. غير مرتبط بأي لعبة أو شركة أو متجر رسمي، ولا يبيع أي منتج حقيقي.
-</footer>
+<!-- ثابت: لا يُعدَّل عبر TEXT -->
+<footer id="t-footer"></footer>
 
 <!-- ============ نافذة المعالجة ============ -->
 <div class="overlay" id="processing">
   <div class="modal">
-    <h3>جاري تنفيذ الشحن التجريبي</h3>
-    <div class="sub">محاكاة فقط — لا يتم إرسال أي بيانات</div>
+    <h3 id="t-processingTitle"></h3>
+    <div class="sub" id="t-processingSub"></div>
     <div class="spinner"></div>
     <ul class="stages" id="stages">
-      <li><span class="dot">1</span>التحقق من الحساب</li>
-      <li><span class="dot">2</span>معالجة الطلب</li>
-      <li><span class="dot">3</span>إرسال الشدات الوهمية</li>
+      <li><span class="dot">1</span><span id="t-stageLabel1"></span></li>
+      <li><span class="dot">2</span><span id="t-stageLabel2"></span></li>
+      <li><span class="dot">3</span><span id="t-stageLabel3"></span></li>
     </ul>
     <div class="progress"><div id="progressBar"></div></div>
   </div>
@@ -493,20 +481,21 @@ footer b{color:var(--orange)}
 <div class="overlay" id="success">
   <div class="modal">
     <div class="success-icon">✓</div>
-    <h3>تم الشحن التجريبي بنجاح!</h3>
-    <div class="sub">تمت إضافة الشدات الوهمية إلى الحساب الوهمي</div>
+    <h3 id="t-successTitle"></h3>
+    <div class="sub" id="t-successSub"></div>
     <div class="receipt">
-      <div class="row"><span>رقم الطلب</span><b class="order-id" id="rOrder"></b></div>
-      <div class="row"><span>اللاعب</span><b id="rPlayer"></b></div>
-      <div class="row"><span>الباقة</span><b id="rPack"></b></div>
-      <div class="row"><span>وسيلة الدفع</span><b id="rMethod"></b></div>
-      <div class="row"><span>المبلغ (وهمي)</span><b id="rTotal"></b></div>
-      <div class="row"><span>الوقت</span><b id="rTime"></b></div>
+      <div class="row"><span id="t-recOrderLabel"></span><b class="order-id" id="rOrder"></b></div>
+      <div class="row"><span id="t-recPlayerLabel"></span><b id="rPlayer"></b></div>
+      <div class="row"><span id="t-recPackLabel"></span><b id="rPack"></b></div>
+      <div class="row"><span id="t-recMethodLabel"></span><b id="rMethod"></b></div>
+      <div class="row"><span id="t-recTotalLabel"></span><b id="rTotal"></b></div>
+      <div class="row"><span id="t-recTimeLabel"></span><b id="rTime"></b></div>
     </div>
-    <div class="demo-stamp">🧪 عملية وهمية — لا قيمة مالية لها</div>
+    <!-- ثابت: لا يُعدَّل عبر TEXT -->
+    <div class="demo-stamp">🧪 عملية محاكاة — بلا بوابة دفع حقيقية حتى الآن</div>
     <div class="modal-actions">
-      <button class="btn btn-gold" id="newOrder">شحن تجريبي جديد</button>
-      <button class="btn btn-ghost" id="showHistoryFromSuccess">سجل الطلبات</button>
+      <button class="btn btn-gold" id="newOrder"></button>
+      <button class="btn btn-ghost" id="showHistoryFromSuccess"></button>
     </div>
   </div>
 </div>
@@ -514,75 +503,216 @@ footer b{color:var(--orange)}
 <!-- ============ نافذة السجل ============ -->
 <div class="overlay" id="history">
   <div class="modal">
-    <h3>🧾 سجل الطلبات الوهمية</h3>
-    <div class="sub">الطلبات المنفذة في هذه الجلسة فقط</div>
+    <h3 id="t-historyTitle"></h3>
+    <div class="sub" id="t-historySub"></div>
     <ul class="history-list" id="historyList"></ul>
     <div class="modal-actions" style="margin-top:12px">
-      <button class="btn btn-ghost" id="clearHistory">مسح السجل</button>
-      <button class="btn btn-blue" id="closeHistory">إغلاق</button>
+      <button class="btn btn-ghost" id="clearHistory"></button>
+      <button class="btn btn-blue" id="closeHistory"></button>
     </div>
   </div>
 </div>
 
 <script>
 /* =========================================================
-   منطق موقع المحاكاة — كل البيانات أدناه وهمية
+   1) نصوص الواجهة — عدّل القيم هنا فقط
+   كل نص يظهر للمستخدم موجود هنا بمفتاح واضح. القيم تركتها
+   فارغة أو عبارات عامة قصيرة جداً لتعبئتها بنفسك.
+
+   ملاحظة: 4 عناصر فقط بقيت مكتوبة مباشرة داخل HTML أعلاه ولم
+   تُنقل لهذا الكائن (الشريط العلوي، تنبيه البانر، ختم الإيصال،
+   سطر الحقوق بالتذييل) لأنها هي المؤشر الوحيد حالياً على أن
+   العمليات غير مربوطة ببوابة دفع/تسليم حقيقية. لما تربط الموقع
+   فعلياً ببوابة دفع وخادم حقيقي، عدّلها مباشرة من HTML.
    ========================================================= */
+const TEXT = {
+  brandName: "اسم المتجر",
+  historyLabel: "السجل",
 
-/* ---------- 1) البيانات الوهمية ---------- */
+  heroTitle: "عنوان رئيسي",
+  heroDesc: "وصف قصير",
+  heroTag1: "وسم 1",
+  heroTag2: "وسم 2",
+  heroTag3: "وسم 3",
 
-// أسعار صرف افتراضية (ليست أسعاراً حقيقية)
+  stepLabel1: "خطوة 1",
+  stepLabel2: "خطوة 2",
+  stepLabel3: "خطوة 3",
+
+  step1Title: "عنوان القسم الأول",
+  step1Desc: "وصف القسم الأول",
+  playerIdPlaceholder: "نص الحقل",
+  verifyBtn: "زر التحقق",
+  verifyBtnLoading: "رسالة أثناء التحميل",
+  quickIdsLabel: "تسمية الاختصارات",
+  idErrorMsg: "رسالة الخطأ",
+  playerReadyBadge: "شارة الحالة",
+  playerMetaIdLabel: "تسمية 1",
+  playerMetaServerLabel: "تسمية 2",
+  playerMetaLevelLabel: "تسمية 3",
+
+  step2Title: "عنوان القسم الثاني",
+  step2Desc: "وصف القسم الثاني",
+  tabPacks: "تبويب 1",
+  tabOffers: "تبويب 2",
+  bonusSuffix: "كلمة إضافية",
+  unitLabel: "اسم الوحدة",
+
+  step3Title: "عنوان القسم الثالث",
+  step3Desc: "وصف القسم الثالث",
+  paymentNote: "ملاحظة",
+
+  summaryTitle: "عنوان الملخص",
+  sumPlayerLabel: "تسمية",
+  sumPackLabel: "تسمية",
+  sumBonusLabel: "تسمية",
+  sumMethodLabel: "تسمية",
+  sumDiscountLabel: "تسمية",
+  sumTotalLabel: "تسمية الإجمالي",
+  payBtn: "زر التأكيد",
+  payHintReady: "رسالة الحالة (جاهز)",
+  payHintNotReady: "رسالة الحالة (غير جاهز)",
+
+  processingTitle: "عنوان شاشة المعالجة",
+  processingSub: "وصف شاشة المعالجة",
+  stageLabel1: "مرحلة 1",
+  stageLabel2: "مرحلة 2",
+  stageLabel3: "مرحلة 3",
+
+  successTitle: "عنوان شاشة النجاح",
+  successSub: "وصف شاشة النجاح",
+  recOrderLabel: "تسمية",
+  recPlayerLabel: "تسمية",
+  recPackLabel: "تسمية",
+  recMethodLabel: "تسمية",
+  recTotalLabel: "تسمية",
+  recTimeLabel: "تسمية",
+  newOrderBtn: "زر",
+  viewHistoryBtn: "زر",
+
+  historyTitle: "عنوان السجل",
+  historySub: "وصف السجل",
+  emptyHistory: "رسالة السجل الفارغ",
+  clearHistoryBtn: "زر",
+  closeHistoryBtn: "زر"
+};
+
+/* =========================================================
+   2) بيانات الباقات ووسائل الدفع (عدّل الأرقام والأسماء هنا)
+   ========================================================= */
 const CURRENCIES = {
   USD: { rate: 1,    symbol: "$",   label: "USD" },
   SAR: { rate: 3.75, symbol: "ر.س", label: "SAR" },
   EGP: { rate: 48,   symbol: "ج.م", label: "EGP" }
 };
 
-// الباقات الأساسية (السعر الأساسي بالدولار الوهمي)
 const PACKS = [
   { id: "p60",   amount: 60,   bonus: 0,    price: 0.99,  old: null,   tag: null },
   { id: "p300",  amount: 300,  bonus: 25,   price: 4.99,  old: 5.49,   tag: null },
-  { id: "p600",  amount: 600,  bonus: 60,   price: 9.49,  old: 9.99,   tag: "الأكثر طلباً", hot: true },
+  { id: "p600",  amount: 600,  bonus: 60,   price: 9.49,  old: 9.99,   tag: "وسم", hot: true },
   { id: "p1500", amount: 1500, bonus: 300,  price: 22.99, old: 24.99,  tag: "-8%" },
   { id: "p3000", amount: 3000, bonus: 850,  price: 44.99, old: 49.99,  tag: "-10%" },
   { id: "p6000", amount: 6000, bonus: 2100, price: 84.99, old: 99.99,  tag: "-15%" }
 ];
 
-// العروض الخاصة الوهمية
 const OFFERS = [
-  { id: "o1", amount: 120,  bonus: 60,   price: 1.49,  old: 2.99,  tag: "عرض أول شحن", hot: true, desc: "مرة واحدة لكل لاعب" },
-  { id: "o2", amount: 700,  bonus: 210,  price: 9.99,  old: 13.99, tag: "عرض أسبوعي", desc: "ينتهي خلال 3 أيام (وهمي)" },
-  { id: "o3", amount: 2000, bonus: 800,  price: 24.99, old: 34.99, tag: "-28%", desc: "باقة نهاية الأسبوع" },
-  { id: "o4", amount: 9000, bonus: 4000, price: 119.99,old: 169.99,tag: "عرض VIP", hot: true, desc: "أكبر باقة تجريبية" }
+  { id: "o1", amount: 120,  bonus: 60,   price: 1.49,  old: 2.99,  tag: "عرض 1", hot: true, desc: "وصف العرض" },
+  { id: "o2", amount: 700,  bonus: 210,  price: 9.99,  old: 13.99, tag: "عرض 2", desc: "وصف العرض" },
+  { id: "o3", amount: 2000, bonus: 800,  price: 24.99, old: 34.99, tag: "-28%", desc: "وصف العرض" },
+  { id: "o4", amount: 9000, bonus: 4000, price: 119.99,old: 169.99,tag: "عرض 3", hot: true, desc: "وصف العرض" }
 ];
 
-// وسائل الدفع الوهمية (اختيار شكلي فقط، بدون أي حقول إدخال)
 const METHODS = [
-  { id: "card",   name: "بطاقة تجريبية", sub: "Test Card (وهمية)",   color: "#3aa0ff", icon: "💳", fee: 0 },
-  { id: "wallet", name: "محفظة وهمية",  sub: "Demo Wallet",          color: "#ff8a1f", icon: "👛", fee: 0 },
-  { id: "credit", name: "رصيد محاكاة",  sub: "رصيد افتراضي: 500$",   color: "#2fd38a", icon: "🪙", fee: 0 }
+  { id: "card",   name: "وسيلة دفع 1", sub: "وصف قصير", color: "#3aa0ff", icon: "💳" },
+  { id: "wallet", name: "وسيلة دفع 2", sub: "وصف قصير", color: "#ff8a1f", icon: "👛" },
+  { id: "credit", name: "وسيلة دفع 3", sub: "وصف قصير", color: "#2fd38a", icon: "🪙" }
 ];
 
-// أجزاء لتوليد أسماء لاعبين وهمية
+// أجزاء توليد بيانات لاعب تجريبية (للعرض فقط إلى أن يُربط تحقق حقيقي)
 const NAME_A = ["Shadow","Falcon","Ghost","Sniper","Viper","Storm","Raven","Blaze","Titan","Nova","Hunter","Phantom"];
 const NAME_B = ["X","YE","_Pro","King","07","Ace","Zero","Fury","Wolf","Legend","999","Elite"];
-const SERVERS = ["الشرق الأوسط","آسيا","أوروبا","أمريكا الشمالية","أمريكا الجنوبية"];
+const SERVERS = ["سيرفر 1","سيرفر 2","سيرفر 3","سيرفر 4","سيرفر 5"];
 const COLORS  = ["#3aa0ff","#ff8a1f","#a66bff","#2fd38a","#ff5d6c","#f5c04a"];
 
-/* ---------- 2) حالة التطبيق ---------- */
+/* ---------- حالة التطبيق ---------- */
 const state = {
   currency: "USD",
-  player: null,   // { id, name, server, level, color }
-  pack: null,     // الباقة المختارة
-  method: null,   // وسيلة الدفع المختارة
+  player: null,
+  pack: null,
+  method: null,
   tab: "packs",
   history: loadHistory()
 };
 
-/* ---------- 3) أدوات مساعدة ---------- */
 const $ = (sel) => document.querySelector(sel);
 
-// تحويل السعر للعملة المختارة وتنسيقه
+/* ---------- تطبيق نصوص TEXT على عناصر الواجهة الثابتة ---------- */
+function applyText() {
+  document.title = TEXT.brandName + " — للتطوير";
+  $("#t-brandName").textContent = TEXT.brandName;
+  $("#t-historyLabel").textContent = TEXT.historyLabel;
+
+  $("#t-heroTitle").textContent = TEXT.heroTitle;
+  $("#t-heroDesc").textContent = TEXT.heroDesc;
+  $("#t-heroTag1").textContent = TEXT.heroTag1;
+  $("#t-heroTag2").textContent = TEXT.heroTag2;
+  $("#t-heroTag3").textContent = TEXT.heroTag3;
+
+  $("#t-stepLabel1").textContent = TEXT.stepLabel1;
+  $("#t-stepLabel2").textContent = TEXT.stepLabel2;
+  $("#t-stepLabel3").textContent = TEXT.stepLabel3;
+
+  $("#t-step1Title").textContent = TEXT.step1Title;
+  $("#t-step1Desc").textContent = TEXT.step1Desc;
+  $("#playerId").placeholder = TEXT.playerIdPlaceholder;
+  $("#verifyBtn").textContent = TEXT.verifyBtn;
+  $("#t-quickIdsLabel").textContent = TEXT.quickIdsLabel;
+  $("#t-readyBadge").textContent = TEXT.playerReadyBadge;
+
+  $("#t-step2Title").textContent = TEXT.step2Title;
+  $("#t-step2Desc").textContent = TEXT.step2Desc;
+  $("#t-tabPacks").textContent = TEXT.tabPacks;
+  $("#t-tabOffers").textContent = TEXT.tabOffers;
+
+  $("#t-step3Title").textContent = TEXT.step3Title;
+  $("#t-step3Desc").textContent = TEXT.step3Desc;
+  $("#t-paymentNote").textContent = TEXT.paymentNote;
+
+  $("#t-summaryTitle").textContent = TEXT.summaryTitle;
+  $("#t-sumPlayerLabel").textContent = TEXT.sumPlayerLabel;
+  $("#t-sumPackLabel").textContent = TEXT.sumPackLabel;
+  $("#t-sumBonusLabel").textContent = TEXT.sumBonusLabel;
+  $("#t-sumMethodLabel").textContent = TEXT.sumMethodLabel;
+  $("#t-sumDiscountLabel").textContent = TEXT.sumDiscountLabel;
+  $("#t-sumTotalLabel").textContent = TEXT.sumTotalLabel;
+  $("#payBtn").textContent = TEXT.payBtn;
+
+  $("#t-processingTitle").textContent = TEXT.processingTitle;
+  $("#t-processingSub").textContent = TEXT.processingSub;
+  $("#t-stageLabel1").textContent = TEXT.stageLabel1;
+  $("#t-stageLabel2").textContent = TEXT.stageLabel2;
+  $("#t-stageLabel3").textContent = TEXT.stageLabel3;
+
+  $("#t-successTitle").textContent = TEXT.successTitle;
+  $("#t-successSub").textContent = TEXT.successSub;
+  $("#t-recOrderLabel").textContent = TEXT.recOrderLabel;
+  $("#t-recPlayerLabel").textContent = TEXT.recPlayerLabel;
+  $("#t-recPackLabel").textContent = TEXT.recPackLabel;
+  $("#t-recMethodLabel").textContent = TEXT.recMethodLabel;
+  $("#t-recTotalLabel").textContent = TEXT.recTotalLabel;
+  $("#t-recTimeLabel").textContent = TEXT.recTimeLabel;
+  $("#newOrder").textContent = TEXT.newOrderBtn;
+  $("#showHistoryFromSuccess").textContent = TEXT.viewHistoryBtn;
+
+  $("#t-historyTitle").textContent = TEXT.historyTitle;
+  $("#t-historySub").textContent = TEXT.historySub;
+  $("#clearHistory").textContent = TEXT.clearHistoryBtn;
+  $("#closeHistory").textContent = TEXT.closeHistoryBtn;
+
+  // سطر التذييل — ثابت جزئياً (انظر الملاحظة أعلى TEXT)
+  $("#t-footer").innerHTML = `© ${TEXT.brandName} <b>DEMO</b> — قالب تطوير، غير مرتبط بأي جهة رسمية حتى الآن.`;
+}
+
 function money(usd) {
   const c = CURRENCIES[state.currency];
   const v = usd * c.rate;
@@ -591,14 +721,12 @@ function money(usd) {
   return state.currency === "USD" ? `$${num}` : `${num} ${c.symbol}`;
 }
 
-// تجزئة بسيطة لتحويل رقم اللاعب إلى قيمة ثابتة (نفس الرقم = نفس الاسم دائماً)
 function hash(str) {
   let h = 0;
   for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
   return h;
 }
 
-// رسم أيقونة "عملة" أصلية بسيطة بـ SVG
 function coinSVG(big) {
   return `<svg class="coin" viewBox="0 0 64 64" aria-hidden="true">
     <defs><linearGradient id="g${big}" x1="0" y1="0" x2="1" y2="1">
@@ -611,7 +739,6 @@ function coinSVG(big) {
   </svg>`;
 }
 
-// حفظ/قراءة السجل للجلسة الحالية فقط (مع حماية في حال عدم توفر التخزين)
 function loadHistory() {
   try { return JSON.parse(sessionStorage.getItem("vault_demo_history")) || []; }
   catch (e) { return []; }
@@ -620,22 +747,21 @@ function saveHistory() {
   try { sessionStorage.setItem("vault_demo_history", JSON.stringify(state.history)); } catch (e) {}
 }
 
-/* ---------- 4) الخطوة 1: التحقق من رقم اللاعب ---------- */
+/* ---------- الخطوة 1: التحقق من رقم اللاعب (محاكاة محلية حالياً) ---------- */
 function verifyPlayer() {
   const id = $("#playerId").value.trim();
   const err = $("#idError");
   err.textContent = "";
 
   if (!/^\d{6,12}$/.test(id)) {
-    err.textContent = "الرجاء إدخال رقم مكوّن من 6 إلى 12 خانة (أرقام فقط).";
+    err.textContent = TEXT.idErrorMsg;
     return;
   }
 
   const btn = $("#verifyBtn");
   btn.disabled = true;
-  btn.textContent = "جارٍ التحقق...";
+  btn.textContent = TEXT.verifyBtnLoading;
 
-  // محاكاة تأخير بسيط كأنه طلب للخادم
   setTimeout(() => {
     const h = hash(id);
     state.player = {
@@ -647,9 +773,8 @@ function verifyPlayer() {
     };
     renderPlayer();
     btn.disabled = false;
-    btn.textContent = "تحقق";
+    btn.textContent = TEXT.verifyBtn;
     updateUI();
-    // انتقال سلس للخطوة التالية
     setTimeout(() => $("#step2").scrollIntoView({ behavior: "smooth", block: "start" }), 250);
   }, 700);
 }
@@ -659,13 +784,12 @@ function renderPlayer() {
   $("#pAvatar").textContent = p.name[0];
   $("#pAvatar").style.background = `linear-gradient(135deg, ${p.color}, #1c2438)`;
   $("#pName").textContent = p.name;
-  $("#pId").textContent = p.id;
-  $("#pServer").textContent = p.server;
-  $("#pLevel").textContent = p.level;
+  $("#playerMetaLine").innerHTML =
+    `${TEXT.playerMetaIdLabel}: <span dir="ltr">${p.id}</span> • ${TEXT.playerMetaServerLabel}: ${p.server} • ${TEXT.playerMetaLevelLabel} ${p.level}`;
   $("#playerCard").classList.add("show");
 }
 
-/* ---------- 5) الخطوة 2: عرض الباقات ---------- */
+/* ---------- الخطوة 2: عرض الباقات ---------- */
 function renderPacks() {
   const list = state.tab === "packs" ? PACKS : OFFERS;
   $("#packsGrid").innerHTML = list.map((p, i) => `
@@ -673,7 +797,7 @@ function renderPacks() {
       ${p.tag ? `<span class="ribbon ${p.hot ? "hot" : ""}">${p.tag}</span>` : ""}
       ${coinSVG(p.amount >= 1500 ? i + 1 : 0)}
       <div class="amount">${p.amount.toLocaleString("en-US")}</div>
-      <div class="bonus">${p.bonus ? `+${p.bonus.toLocaleString("en-US")} مكافأة` : "&nbsp;"}</div>
+      <div class="bonus">${p.bonus ? `+${p.bonus.toLocaleString("en-US")} ${TEXT.bonusSuffix}` : "&nbsp;"}</div>
       ${p.desc ? `<div class="desc">${p.desc}</div>` : ""}
       <div class="price">${money(p.price)}</div>
       <span class="old"${p.old ? "" : ' style="text-decoration:none"'}>${p.old ? money(p.old) : "&nbsp;"}</span>
@@ -686,7 +810,7 @@ function selectPack(id) {
   updateUI();
 }
 
-/* ---------- 6) الخطوة 3: وسائل الدفع ---------- */
+/* ---------- الخطوة 3: وسائل الدفع ---------- */
 function renderMethods() {
   $("#methods").innerHTML = METHODS.map(m => `
     <div class="method ${state.method && state.method.id === m.id ? "selected" : ""}" data-id="${m.id}">
@@ -701,15 +825,13 @@ function selectMethod(id) {
   updateUI();
 }
 
-/* ---------- 7) تحديث الواجهة والملخص ---------- */
+/* ---------- تحديث الواجهة والملخص ---------- */
 function updateUI() {
   const { player, pack, method } = state;
 
-  // فتح/قفل الأقسام حسب التقدم
   $("#step2").classList.toggle("locked", !player);
   $("#step3").classList.toggle("locked", !(player && pack));
 
-  // مؤشر الخطوات
   const doneCount = player ? (pack ? (method ? 3 : 2) : 1) : 0;
   document.querySelectorAll("#stepper .st").forEach(el => {
     const n = +el.dataset.step;
@@ -717,9 +839,8 @@ function updateUI() {
     el.classList.toggle("current", n === doneCount + 1);
   });
 
-  // الملخص
   $("#sPlayer").textContent = player ? player.name : "—";
-  $("#sPack").textContent = pack ? `${pack.amount.toLocaleString("en-US")} شدة` : "—";
+  $("#sPack").textContent = pack ? `${pack.amount.toLocaleString("en-US")} ${TEXT.unitLabel}` : "—";
   $("#sBonus").textContent = pack && pack.bonus ? `+${pack.bonus.toLocaleString("en-US")}` : "—";
   $("#sMethod").textContent = method ? method.name : "—";
   $("#sDiscount").textContent = pack && pack.old ? `- ${money(pack.old - pack.price)}` : "—";
@@ -727,11 +848,11 @@ function updateUI() {
 
   const ready = player && pack && method;
   $("#payBtn").disabled = !ready;
-  $("#payHint").textContent = ready ? "لن يتم خصم أي مبلغ — العملية وهمية" : "أكمل الخطوات الثلاث لتفعيل الزر";
+  $("#payHint").textContent = ready ? TEXT.payHintReady : TEXT.payHintNotReady;
   $("#historyCount").textContent = state.history.length;
 }
 
-/* ---------- 8) محاكاة إتمام الشحن ---------- */
+/* ---------- محاكاة إتمام الشحن (إلى أن تُربط بوابة دفع حقيقية) ---------- */
 function startCheckout() {
   const overlay = $("#processing");
   const items = [...document.querySelectorAll("#stages li")];
@@ -740,7 +861,7 @@ function startCheckout() {
   bar.style.width = "0%";
   overlay.classList.add("show");
 
-  const STEP_MS = 1300; // مدة كل مرحلة
+  const STEP_MS = 1300;
   items.forEach((li, i) => {
     setTimeout(() => {
       if (i > 0) items[i - 1].className = "done";
@@ -749,7 +870,6 @@ function startCheckout() {
     }, i * STEP_MS);
   });
 
-  // بعد انتهاء المراحل: إنشاء الطلب الوهمي وعرض النجاح
   setTimeout(() => {
     items[items.length - 1].className = "done";
     setTimeout(() => {
@@ -759,12 +879,11 @@ function startCheckout() {
   }, items.length * STEP_MS);
 }
 
-// توليد رقم طلب وهمي مثل: DEMO-20261201-4F7K2
 function makeOrderId() {
   const d = new Date();
   const date = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
   const rand = Math.random().toString(36).slice(2, 7).toUpperCase();
-  return `DEMO-${date}-${rand}`;
+  return `DEV-${date}-${rand}`;
 }
 
 function finishOrder() {
@@ -783,10 +902,9 @@ function finishOrder() {
   state.history.unshift(order);
   saveHistory();
 
-  // تعبئة الإيصال
   $("#rOrder").textContent = order.id;
   $("#rPlayer").textContent = `${order.player} (${order.playerId})`;
-  $("#rPack").textContent = `${order.amount.toLocaleString("en-US")} + ${order.bonus.toLocaleString("en-US")} شدة`;
+  $("#rPack").textContent = `${order.amount.toLocaleString("en-US")} + ${order.bonus.toLocaleString("en-US")} ${TEXT.unitLabel}`;
   $("#rMethod").textContent = order.method;
   $("#rTotal").textContent = money(order.priceUSD);
   $("#rTime").textContent = order.time;
@@ -795,7 +913,6 @@ function finishOrder() {
   updateUI();
 }
 
-// بدء شحن تجريبي جديد (يحتفظ باللاعب ويعيد تعيين الباقة والدفع)
 function newOrder() {
   state.pack = null;
   state.method = null;
@@ -806,11 +923,11 @@ function newOrder() {
   $("#step2").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-/* ---------- 9) سجل الطلبات ---------- */
+/* ---------- سجل الطلبات ---------- */
 function openHistory() {
   const list = $("#historyList");
   if (!state.history.length) {
-    list.innerHTML = `<li class="empty" style="display:block">لا توجد طلبات وهمية بعد</li>`;
+    list.innerHTML = `<li class="empty" style="display:block">${TEXT.emptyHistory}</li>`;
   } else {
     list.innerHTML = state.history.map(o => `
       <li>
@@ -819,7 +936,7 @@ function openHistory() {
           <div class="h-meta">${o.player} • ${o.method} • ${o.time}</div>
         </div>
         <div style="text-align:left">
-          <b>${(o.amount + o.bonus).toLocaleString("en-US")}</b> شدة
+          <b>${(o.amount + o.bonus).toLocaleString("en-US")}</b> ${TEXT.unitLabel}
           <div class="h-meta">${money(o.priceUSD)}</div>
         </div>
       </li>`).join("");
@@ -827,23 +944,20 @@ function openHistory() {
   $("#history").classList.add("show");
 }
 
-/* ---------- 10) ربط الأحداث ---------- */
+/* ---------- ربط الأحداث ---------- */
 $("#verifyBtn").addEventListener("click", verifyPlayer);
 $("#playerId").addEventListener("keydown", e => { if (e.key === "Enter") verifyPlayer(); });
 $("#playerId").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, ""); });
 
-// أرقام التجربة السريعة
 document.querySelectorAll(".quick button").forEach(b =>
   b.addEventListener("click", () => { $("#playerId").value = b.dataset.id; verifyPlayer(); })
 );
 
-// اختيار الباقة
 $("#packsGrid").addEventListener("click", e => {
   const card = e.target.closest(".pack");
   if (card) selectPack(card.dataset.id);
 });
 
-// تبويبات الباقات/العروض
 document.querySelectorAll("#tabs button").forEach(b =>
   b.addEventListener("click", () => {
     state.tab = b.dataset.tab;
@@ -852,13 +966,11 @@ document.querySelectorAll("#tabs button").forEach(b =>
   })
 );
 
-// اختيار وسيلة الدفع
 $("#methods").addEventListener("click", e => {
   const m = e.target.closest(".method");
   if (m) selectMethod(m.dataset.id);
 });
 
-// تغيير العملة الوهمية
 document.querySelectorAll("#currencySwitch button").forEach(b =>
   b.addEventListener("click", () => {
     state.currency = b.dataset.cur;
@@ -868,7 +980,6 @@ document.querySelectorAll("#currencySwitch button").forEach(b =>
   })
 );
 
-// أزرار النوافذ
 $("#payBtn").addEventListener("click", startCheckout);
 $("#newOrder").addEventListener("click", newOrder);
 $("#openHistory").addEventListener("click", openHistory);
@@ -877,7 +988,8 @@ $("#closeHistory").addEventListener("click", () => $("#history").classList.remov
 $("#clearHistory").addEventListener("click", () => { state.history = []; saveHistory(); openHistory(); updateUI(); });
 $("#history").addEventListener("click", e => { if (e.target.id === "history") e.target.classList.remove("show"); });
 
-/* ---------- 11) التشغيل الأولي ---------- */
+/* ---------- التشغيل الأولي ---------- */
+applyText();
 renderPacks();
 renderMethods();
 updateUI();
